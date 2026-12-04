@@ -66,14 +66,14 @@ function App() {
       <section className="classic-hero" id="home">
         <div className="classic-hero-copy">
           <span className="classic-greeting">Halo, saya</span>
-          <h1>Erdinus <span>Chain</span></h1>
+          <h1>Erdinus<span>.</span></h1>
           <h2>Informatics Graduate <i>·</i> IT & Finance Administration</h2>
           <p>Saya tertarik pada pengembangan web, produk digital, dan bagaimana teknologi bisa membantu pekerjaan sehari-hari menjadi lebih sederhana.</p>
           <div className="classic-actions">
             <a className="classic-primary" href="#projects">Lihat Portfolio <ArrowUpRight size={17}/></a>
             <a className="classic-secondary" href="#contact">Hubungi Saya</a>
           </div>
-          <div className="classic-location"><span/> Yogyakarta, Indonesia</div>
+          <div className="classic-location"><span/> Sleman, Yogyakarta, Indonesia</div>
         </div>
         <div className="classic-profile-wrap">
           <div className="classic-profile-frame">
@@ -90,7 +90,7 @@ function App() {
         <div className="classic-about-grid">
           <p className="classic-about-lead">Saya suka belajar, mencoba hal baru, dan mencari cara agar teknologi bisa menyelesaikan masalah yang nyata.</p>
           <div className="classic-about-copy">
-            <p>Saya lulusan Informatika dari Universitas Mercu Buana Yogyakarta. Saat ini saya bekerja di Lingkar Organik Indonesia, dengan pengalaman yang menggabungkan administrasi keuangan, operasional, dan dukungan teknologi informasi.</p>
+            <p>Saya lulusan Informatika dari Universitas Mercu Buana Yogyakarta. Saat ini saya bekerja sebagai Finance Administrator di Lingkar Organik, dengan pengalaman di administrasi keuangan, operasional bisnis, dan pengembangan web.</p>
             <p>Di luar pekerjaan, saya senang mengembangkan website dan aplikasi kecil, mengeksplorasi ide produk digital, serta mendokumentasikan hal-hal yang sedang saya pelajari.</p>
             <div className="classic-socials">
               <a href="https://github.com/erdthedev" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>
@@ -103,7 +103,7 @@ function App() {
       <section className="classic-section classic-skills" id="skills">
         <div className="classic-section-title"><span>Keahlian</span><h2>Tools yang pernah saya gunakan.</h2></div>
         <div className="classic-skill-groups">
-          <article><h3>Web Development</h3><div className="classic-tags"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>HTML & CSS</span><span>JavaScript</span></div></article>
+          <article><h3>Web Development</h3><div className="classic-tags"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>PostgreSQL</span><span>HTML & CSS</span><span>JavaScript</span></div></article>
           <article><h3>Tools & Productivity</h3><div className="classic-tags"><span>Git & GitHub</span><span>Supabase</span><span>Cloudflare</span><span>Microsoft Excel</span></div></article>
           <article><h3>Finance & Operations</h3><div className="classic-tags"><span>Mekari Jurnal</span><span>Administrasi Keuangan</span><span>Rekapitulasi Data</span><span>Pelaporan</span></div></article>
         </div>
@@ -127,22 +127,29 @@ function App() {
       <section className="classic-section classic-timeline-section" id="experience">
         <div className="classic-section-title"><span>Pengalaman</span><h2>Pengalaman kerja.</h2></div>
         <div className="classic-timeline">
-          <article><span className="classic-period">2025 — Sekarang</span><div><h3>PT Lingkar Organik Indonesia</h3><p>Admin Akuntansi / Staf Keuangan dan Dukungan TI</p><p className="classic-detail">Mengelola administrasi dan rekapitulasi keuangan, menggunakan Mekari Jurnal, serta membantu kebutuhan teknologi dan operasional.</p></div></article>
-          <article><span className="classic-period">2021 — 2023</span><div><h3>Lingkar Organik Indonesia</h3><p>Operasional Packing House</p><p className="classic-detail">Terlibat dalam kegiatan operasional, penanganan produk, pengemasan, dan pelabelan.</p></div></article>
+          <article><span className="classic-period">Mar 2021 — Sekarang</span><div><h3>Lingkar Organik</h3><p>Finance Administrator · Sleman, Yogyakarta</p><p className="classic-detail">Mengelola administrasi penjualan (sales order, dokumen pengiriman, ongkos kirim, invoice, dan verifikasi uang muka), pencatatan di Mekari Jurnal, laporan penjualan dan validasi data keuangan, membantu administrasi pajak termasuk faktur PPN keluaran, serta mendukung operasional lewat pengelolaan data dan alat digital.</p></div></article>
+          <article><span className="classic-period">Jul 2019</span><div><h3>LKP Teknosmart Computer Course</h3><p>Teknisi Komputer · Pematangsiantar</p><p className="classic-detail">Instal ulang sistem operasi, memasang dan mengonfigurasi aplikasi, serta membantu perawatan dan troubleshooting komputer.</p></div></article>
+          <article><span className="classic-period">Apr 2018</span><div><h3>Primekom</h3><p>Teknisi Komputer · Pematangsiantar</p><p className="classic-detail">Perawatan komputer, instalasi sistem operasi dan aplikasi, serta diagnosis masalah perangkat keras dan lunak.</p></div></article>
         </div>
       </section>
 
       <section className="classic-section classic-timeline-section" id="education">
         <div className="classic-section-title"><span>Pendidikan</span><h2>Riwayat pendidikan.</h2></div>
         <div className="classic-timeline">
-          <article><span className="classic-period">2020 — 2025</span><div><h3>Universitas Mercu Buana Yogyakarta</h3><p>S1 Informatika · Sarjana Komputer (S.Kom.)</p></div></article>
+          <article><span className="classic-period">Sep 2021 — Agu 2025</span><div><h3>Universitas Mercu Buana Yogyakarta</h3><p>S1 Informatika · Sarjana Komputer (S.Kom.)</p></div></article>
+          <article><span className="classic-period">Jun 2018 — Apr 2020</span><div><h3>SMK GKPI 1 Pematangsiantar</h3><p>Teknik Komputer dan Jaringan</p></div></article>
         </div>
+      </section>
+
+      <section className="classic-section" id="certifications">
+        <div className="classic-section-title"><span>Sertifikasi</span><h2>Pelatihan dan sertifikat.</h2></div>
+        <div className="classic-tags"><span>PHP dan MySQL</span><span>Laravel Framework</span><span>Membangun Aplikasi Gen AI dengan Microsoft Azure</span><span>Belajar Penerapan Data Science dengan Microsoft Fabric</span><span>Gemini di Gmail</span></div>
       </section>
 
       {posts.length>0 && <EntryList id="journal" base="blog" label="Blog" title="Catatan dan tulisan." items={posts}/>}
       {lab.length>0 && <EntryList id="lab" base="lab" label="Lab" title="Eksperimen kecil." items={lab}/>}
 
-      <section className="classic-contact" id="contact"><div><span>Kontak</span><h2>Ada yang ingin<br/>dibicarakan?</h2><p>Silakan hubungi saya untuk diskusi, kolaborasi, atau sekadar bertukar ide.</p></div><div className="classic-contact-links"><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17}/></a></div></section>
+      <section className="classic-contact" id="contact"><div><span>Kontak</span><h2>Ada yang ingin<br/>dibicarakan?</h2><p>Silakan hubungi saya untuk diskusi, kolaborasi, atau sekadar bertukar ide.</p></div><div className="classic-contact-links"><a href="mailto:erdinus19@gmail.com">Email <ArrowUpRight size={17}/></a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17}/></a></div></section>
     </main>}
 
     <footer className="classic-footer"><a className="classic-brand" href={home + "#home"}>ERDINUS<span>.</span></a><span>© {new Date().getFullYear()} Erdinus</span><a href="#">Kembali ke atas ↑</a></footer>
