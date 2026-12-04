@@ -37,85 +37,108 @@ function App() {
 
   if (isAdminPath) return <Admin dark={dark} setDark={setDark} />;
 
-  return <div className="personal-site">
-    <header className="site-header">
-      <a className="site-wordmark" href="#home">ERDINUS<span>.</span></a>
-      <button className="site-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
-      <nav className={mobileOpen ? "site-nav site-nav-open" : "site-nav"}>
-        <a href="#home" onClick={() => setMobileOpen(false)}>Home</a>
-        <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
-        <a href="#projects" onClick={() => setMobileOpen(false)}>Portfolio</a>
-        <a href="#journal" onClick={() => setMobileOpen(false)}>Journal</a>
-        <a href="#lab" onClick={() => setMobileOpen(false)}>Lab</a>
-        <a href="#contact" onClick={() => setMobileOpen(false)} className="nav-contact">Get in touch <ArrowUpRight size={14}/></a>
+  const nav = [
+    ["Beranda", "#home"], ["Tentang", "#about"], ["Keahlian", "#skills"],
+    ["Portfolio", "#projects"], ["Pendidikan", "#education"],
+    ["Pengalaman", "#experience"], ["Blog", "#journal"], ["Kontak", "#contact"]
+  ];
+
+  return <div className="personal-site erdinus-classic">
+    <header className="classic-header">
+      <a className="classic-brand" href="#home">ERDINUS<span>.</span></a>
+      <button className="classic-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Buka menu">{mobileOpen ? <X/> : <Menu/>}</button>
+      <nav className={mobileOpen ? "classic-nav classic-nav-open" : "classic-nav"}>
+        {nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMobileOpen(false)}>{label}</a>)}
       </nav>
-      <button className="site-theme" onClick={() => setDark(!dark)} aria-label="Toggle color theme">{dark ? <Sun size={17}/> : <Moon size={17}/>}</button>
+      <button className="classic-theme" onClick={() => setDark(!dark)} aria-label="Ganti tema">{dark ? <Sun size={17}/> : <Moon size={17}/>}</button>
     </header>
 
     <main>
-      <section className="personal-hero" id="home">
-        <div className="hero-copy">
-          
-          <h1>Building things<br/>for the <em>curious.</em></h1>
-          <p className="hero-intro">Hi, I’m Erdinus — an informatics graduate who enjoys building digital products, exploring ideas, and making technology feel a little more human.</p>
-          <div className="hero-links"><a className="hero-primary" href="#projects">Explore my work <ArrowUpRight size={16}/></a><a className="hero-text-link" href="#about">More about me <span>↗</span></a></div>
-          <div className="hero-meta"><span>Yogyakarta, Indonesia</span></div>
+      <section className="classic-hero" id="home">
+        <div className="classic-hero-copy">
+          <span className="classic-greeting">Halo, saya</span>
+          <h1>Erdinus <span>Chain</span></h1>
+          <h2>Informatics Graduate <i>·</i> IT & Finance Administration</h2>
+          <p>Saya tertarik pada pengembangan web, produk digital, dan bagaimana teknologi bisa membantu pekerjaan sehari-hari menjadi lebih sederhana.</p>
+          <div className="classic-actions">
+            <a className="classic-primary" href="#projects">Lihat Portfolio <ArrowUpRight size={17}/></a>
+            <a className="classic-secondary" href="#contact">Hubungi Saya</a>
+          </div>
+          <div className="classic-location"><span/> Yogyakarta, Indonesia</div>
         </div>
-        <div className="hero-art" aria-label="Abstract personal monogram artwork">
-          <div className="hero-art-grid"/>
-          <div className="hero-art-orbit orbit-a"/><div className="hero-art-orbit orbit-b"/>
-          <div className="hero-art-letter">E<span>.</span></div>
-          <div className="hero-art-note note-top">Curious by<br/>nature</div>
-          <div className="hero-art-note note-bottom">Building from<br/>Yogyakarta</div>
-          <span className="hero-art-index">A little bit of everything</span>
-        </div>
-      </section>
-
-      
-
-      <section className="site-section about-section" id="about">
-        <div className="section-aside"><span>About</span></div>
-        <div className="section-main about-main">
-          <div className="section-heading-row"><h2>A little about me</h2></div>
-          <div className="about-columns"><p className="about-lead">I’m interested in the space between technology and everyday life — where thoughtful ideas become useful things.</p><div><p>I’m an Informatics graduate based in Yogyakarta, Indonesia. My background combines software development with hands-on experience in operational and financial administration.</p><p>I like learning how things work, finding ways to make them simpler, and documenting what I discover along the way. This website is where those different interests meet.</p><div className="about-socials"><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={13}/></a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn <ArrowUpRight size={13}/></a></div></div></div>
+        <div className="classic-profile-wrap">
+          <div className="classic-profile-frame">
+            <div className="classic-profile-placeholder"><span>E.</span></div>
+            <div className="classic-profile-caption"><strong>Erdinus Chain</strong><span>Personal website</span></div>
+          </div>
+          <span className="classic-profile-decoration decoration-one"/>
+          <span className="classic-profile-decoration decoration-two"/>
         </div>
       </section>
 
-      <section className="site-section projects-section" id="projects">
-        <div className="section-aside"><span>Portfolio</span></div>
-        <div className="section-main">
-          <div className="section-heading-row"><h2>My projects</h2></div>
-          <div className="portfolio-grid">{projects.map((p,i)=><article className="portfolio-card" key={p.id}>
-            <a className={i%2===0?"portfolio-visual visual-blue":"portfolio-visual visual-sand"} href={p.url || "#"} target={p.url?"_blank":undefined} rel={p.url?"noreferrer":undefined}>
-              <span className="portfolio-count">0{i+1}</span><span className="portfolio-glyph">{p.title.slice(0,1)}</span><span className="portfolio-open"><ArrowUpRight size={18}/></span>
-            </a>
-            <div className="portfolio-info"><div><span className="portfolio-type">{p.category || "PROJECT"}</span><h3>{p.title}</h3><p>{p.description}</p></div><span className="portfolio-year">2026</span></div>
-          </article>)}</div>
-          {projects.length===0&&<p className="site-empty">Projects will be added here soon.</p>}
+      <section className="classic-section" id="about">
+        <div className="classic-section-title"><span>Tentang Saya</span><h2>Kenalan lebih dekat.</h2></div>
+        <div className="classic-about-grid">
+          <p className="classic-about-lead">Saya suka belajar, mencoba hal baru, dan mencari cara agar teknologi bisa menyelesaikan masalah yang nyata.</p>
+          <div className="classic-about-copy">
+            <p>Saya lulusan Informatika dari Universitas Mercu Buana Yogyakarta. Saat ini saya bekerja di Lingkar Organik Indonesia, dengan pengalaman yang menggabungkan administrasi keuangan, operasional, dan dukungan teknologi informasi.</p>
+            <p>Di luar pekerjaan, saya senang mengembangkan website dan aplikasi kecil, mengeksplorasi ide produk digital, serta mendokumentasikan hal-hal yang sedang saya pelajari.</p>
+            <div className="classic-socials">
+              <a href="https://github.com/erdthedev" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>
+              <a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="site-section journal-section" id="journal">
-        <div className="section-aside"><span>Journal</span></div>
-        <div className="section-main">
-          <div className="section-heading-row"><h2>Journal</h2></div>
-          <div className="journal-list">{posts.map(post=><article className="journal-row" key={post.id}><span className="journal-date">{post.created_at?new Date(post.created_at).toLocaleDateString("en-US",{day:"2-digit",month:"short",year:"numeric"}):"NOTE"}</span><div><span className="journal-category">{post.category || "REFLECTION"}</span><h3>{post.title}</h3><p>{post.description}</p></div><a href={post.url || "#"} aria-label={`Read ${post.title}`}><ArrowUpRight size={18}/></a></article>)}</div>
-          {posts.length===0&&<p className="site-empty">The first entry is still being written.</p>}
+      <section className="classic-section classic-skills" id="skills">
+        <div className="classic-section-title"><span>Keahlian</span><h2>Tools yang pernah saya gunakan.</h2></div>
+        <div className="classic-skill-groups">
+          <article><h3>Web Development</h3><div className="classic-tags"><span>PHP</span><span>Laravel</span><span>MySQL</span><span>HTML & CSS</span><span>JavaScript</span></div></article>
+          <article><h3>Tools & Productivity</h3><div className="classic-tags"><span>Git & GitHub</span><span>Supabase</span><span>Cloudflare</span><span>Microsoft Excel</span></div></article>
+          <article><h3>Finance & Operations</h3><div className="classic-tags"><span>Mekari Jurnal</span><span>Administrasi Keuangan</span><span>Rekapitulasi Data</span><span>Pelaporan</span></div></article>
         </div>
       </section>
 
-      <section className="site-section lab-section" id="lab">
-        <div className="section-aside"><span>Lab</span></div>
-        <div className="section-main">
-          <div className="section-heading-row"><h2>Experiments</h2></div>
-          <div className="lab-list">{lab.map((item,i)=><article className="lab-row" key={item.id}><span className="lab-number">0{i+1}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><span className="lab-category">{item.category || "EXPLORATION"}</span><FlaskConical size={18}/></article>)}</div>
+      <section className="classic-section" id="projects">
+        <div className="classic-section-title"><span>Portfolio</span><h2>Beberapa hal yang saya kerjakan.</h2><p>Proyek pribadi dan eksplorasi yang pernah saya bangun.</p></div>
+        <div className="classic-project-grid">{projects.map((p,i)=><article className="classic-project-card" key={p.id}>
+          <a className={p.cover_image ? "classic-project-image has-cover" : "classic-project-image"} href={p.url || "#"} target={p.url ? "_blank" : undefined} rel={p.url ? "noreferrer" : undefined}>
+            {p.cover_image ? <img src={p.cover_image} alt={p.title}/> : <div className={i%2===0?"classic-project-art art-blue":"classic-project-art art-warm"}><span>{p.title.slice(0,1)}</span><small>{p.category || "PROJECT"}</small></div>}
+            <span className="classic-project-arrow"><ArrowUpRight size={18}/></span>
+          </a>
+          <div className="classic-project-text"><span>{p.category || "Project"}</span><h3>{p.title}</h3><p>{p.description}</p>{p.url && <a href={p.url} target="_blank" rel="noreferrer">Lihat proyek <ArrowUpRight size={14}/></a>}</div>
+        </article>)}</div>
+        {projects.length===0 && <p className="classic-empty">Belum ada proyek yang ditampilkan.</p>}
+      </section>
+
+      <section className="classic-section classic-timeline-section" id="education">
+        <div className="classic-section-title"><span>Pendidikan</span><h2>Riwayat pendidikan.</h2></div>
+        <div className="classic-timeline">
+          <article><span className="classic-period">2020 — 2025</span><div><h3>Universitas Mercu Buana Yogyakarta</h3><p>S1 Informatika · Sarjana Komputer (S.Kom.)</p></div></article>
         </div>
       </section>
 
-      <section className="contact-panel" id="contact"><div><h2>Have a project<br/>in mind?</h2></div><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={18}/></a><span className="contact-watermark">E.</span></section>
+      <section className="classic-section classic-timeline-section" id="experience">
+        <div className="classic-section-title"><span>Pengalaman</span><h2>Pengalaman kerja.</h2></div>
+        <div className="classic-timeline">
+          <article><span className="classic-period">2025 — Sekarang</span><div><h3>PT Lingkar Organik Indonesia</h3><p>Administrasi Keuangan & Dukungan TI</p><p className="classic-detail">Mengelola administrasi dan rekapitulasi keuangan, menggunakan Mekari Jurnal, serta membantu kebutuhan teknologi dan operasional.</p></div></article>
+          <article><span className="classic-period">2021 — 2023</span><div><h3>Lingkar Organik Indonesia</h3><p>Operasional Packing House</p><p className="classic-detail">Terlibat dalam kegiatan operasional, penanganan produk, pengemasan, dan pelabelan.</p></div></article>
+        </div>
+      </section>
+
+      <section className="classic-section" id="journal">
+        <div className="classic-section-title"><span>Blog</span><h2>Catatan dan tulisan.</h2><p>Hal-hal yang ingin saya simpan dan bagikan.</p></div>
+        <div className="classic-blog-list">{posts.map(post=><article key={post.id}><div><span>{post.category || "Tulisan"}{post.created_at ? " · " + new Date(post.created_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}) : ""}</span><h3>{post.title}</h3><p>{post.description}</p></div><a href={post.url || "#"} aria-label={"Baca "+post.title}><ArrowUpRight size={19}/></a></article>)}</div>
+        {posts.length===0 && <p className="classic-empty">Tulisan akan ditambahkan di sini.</p>}
+      </section>
+
+      {lab.length>0 && <section className="classic-section" id="lab"><div className="classic-section-title"><span>Lab</span><h2>Eksperimen kecil.</h2></div><div className="classic-blog-list">{lab.map(item=><article key={item.id}><div><span>{item.category || "Eksperimen"}</span><h3>{item.title}</h3><p>{item.description}</p></div><FlaskConical size={19}/></article>)}</div></section>}
+
+      <section className="classic-contact" id="contact"><div><span>Kontak</span><h2>Ada yang ingin<br/>dibicarakan?</h2><p>Silakan hubungi saya untuk diskusi, kolaborasi, atau sekadar bertukar ide.</p></div><div className="classic-contact-links"><a href="mailto:erdinus.chain@gmail.com">Email <ArrowUpRight size={17}/></a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17}/></a></div></section>
     </main>
 
-    <footer className="site-footer"><a className="site-wordmark" href="#home">ERDINUS<span>.</span></a><div><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GITHUB</a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LINKEDIN</a><a href="/admin" aria-label="Admin login"><LockKeyhole size={13}/></a></div><small>© {new Date().getFullYear()} ERDINUS</small></footer>
+    <footer className="classic-footer"><a className="classic-brand" href="#home">ERDINUS<span>.</span></a><span>© {new Date().getFullYear()} Erdinus Chain</span><a href="#home">Kembali ke atas ↑</a><a className="classic-admin" href="/admin" aria-label="Admin"><LockKeyhole size={14}/></a></footer>
   </div>;
 }
 
