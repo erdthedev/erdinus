@@ -55,11 +55,11 @@ function App() {
     <main>
       <section className="personal-hero" id="home">
         <div className="hero-copy">
-          <div className="hero-eyebrow"><span/> A developer who enjoys making useful things</div>
+          
           <h1>Building things<br/>for the <em>curious.</em></h1>
           <p className="hero-intro">Hi, I’m Erdinus — an informatics graduate who enjoys building digital products, exploring ideas, and making technology feel a little more human.</p>
           <div className="hero-links"><a className="hero-primary" href="#projects">Explore my work <ArrowUpRight size={16}/></a><a className="hero-text-link" href="#about">More about me <span>↗</span></a></div>
-          <div className="hero-meta"><span>Based in Yogyakarta</span><span>Always open to good ideas</span></div>
+          <div className="hero-meta"><span>Yogyakarta, Indonesia</span></div>
         </div>
         <div className="hero-art" aria-label="Abstract personal monogram artwork">
           <div className="hero-art-grid"/>
@@ -71,23 +71,23 @@ function App() {
         </div>
       </section>
 
-      <div className="intro-strip"><span> A little space to share what I make </span><span>Projects, notes, and things I’m learning</span></div>
+      
 
       <section className="site-section about-section" id="about">
-        <div className="section-aside"><span>About me</span><span>A bit of background</span></div>
+        <div className="section-aside"><span>About</span></div>
         <div className="section-main about-main">
-          <div className="section-heading-row"><h2>A little context<br/><em>about me.</em></h2><span className="section-side-note">A little about what matters to me.</span></div>
+          <div className="section-heading-row"><h2>A little about me</h2></div>
           <div className="about-columns"><p className="about-lead">I’m interested in the space between technology and everyday life — where thoughtful ideas become useful things.</p><div><p>I’m an Informatics graduate based in Yogyakarta, Indonesia. My background combines software development with hands-on experience in operational and financial administration.</p><p>I like learning how things work, finding ways to make them simpler, and documenting what I discover along the way. This website is where those different interests meet.</p><div className="about-socials"><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={13}/></a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn <ArrowUpRight size={13}/></a></div></div></div>
         </div>
       </section>
 
       <section className="site-section projects-section" id="projects">
-        <div className="section-aside"><span>Selected work</span><span>Things I’ve made</span></div>
+        <div className="section-aside"><span>Portfolio</span></div>
         <div className="section-main">
-          <div className="section-heading-row"><h2>Things I’ve<br/><em>put into motion.</em></h2><p className="section-side-note">A few projects I’ve enjoyed bringing to life.</p></div>
+          <div className="section-heading-row"><h2>My projects</h2></div>
           <div className="portfolio-grid">{projects.map((p,i)=><article className="portfolio-card" key={p.id}>
             <a className={i%2===0?"portfolio-visual visual-blue":"portfolio-visual visual-sand"} href={p.url || "#"} target={p.url?"_blank":undefined} rel={p.url?"noreferrer":undefined}>
-              <span className="portfolio-count">0{i+1} / A PROJECT I’VE WORKED ON</span><span className="portfolio-glyph">{p.title.slice(0,1)}</span><span className="portfolio-open"><ArrowUpRight size={18}/></span>
+              <span className="portfolio-count">0{i+1}</span><span className="portfolio-glyph">{p.title.slice(0,1)}</span><span className="portfolio-open"><ArrowUpRight size={18}/></span>
             </a>
             <div className="portfolio-info"><div><span className="portfolio-type">{p.category || "PROJECT"}</span><h3>{p.title}</h3><p>{p.description}</p></div><span className="portfolio-year">2026</span></div>
           </article>)}</div>
@@ -96,26 +96,26 @@ function App() {
       </section>
 
       <section className="site-section journal-section" id="journal">
-        <div className="section-aside"><span>Journal</span><span>Thoughts and stories</span></div>
+        <div className="section-aside"><span>Journal</span></div>
         <div className="section-main">
-          <div className="section-heading-row"><h2>Thoughts along<br/><em>the way.</em></h2><span className="section-side-note">Things I’ve noticed, learned, and wondered about.</span></div>
+          <div className="section-heading-row"><h2>Journal</h2></div>
           <div className="journal-list">{posts.map(post=><article className="journal-row" key={post.id}><span className="journal-date">{post.created_at?new Date(post.created_at).toLocaleDateString("en-US",{day:"2-digit",month:"short",year:"numeric"}):"NOTE"}</span><div><span className="journal-category">{post.category || "REFLECTION"}</span><h3>{post.title}</h3><p>{post.description}</p></div><a href={post.url || "#"} aria-label={`Read ${post.title}`}><ArrowUpRight size={18}/></a></article>)}</div>
           {posts.length===0&&<p className="site-empty">The first entry is still being written.</p>}
         </div>
       </section>
 
       <section className="site-section lab-section" id="lab">
-        <div className="section-aside"><span>The lab</span><span>Still figuring things out</span></div>
+        <div className="section-aside"><span>Lab</span></div>
         <div className="section-main">
-          <div className="section-heading-row"><h2>A place to<br/><em>try things out.</em></h2><span className="section-side-note">Small ideas, curious experiments.</span></div>
+          <div className="section-heading-row"><h2>Experiments</h2></div>
           <div className="lab-list">{lab.map((item,i)=><article className="lab-row" key={item.id}><span className="lab-number">0{i+1}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><span className="lab-category">{item.category || "EXPLORATION"}</span><FlaskConical size={18}/></article>)}</div>
         </div>
       </section>
 
-      <section className="contact-panel" id="contact"><div><span className="contact-kicker">Have a thought or idea?</span><h2>Let’s make<br/><em>something meaningful.</em></h2></div><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={18}/></a><span className="contact-watermark">E.</span></section>
+      <section className="contact-panel" id="contact"><div><h2>Have a project<br/>in mind?</h2></div><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={18}/></a><span className="contact-watermark">E.</span></section>
     </main>
 
-    <footer className="site-footer"><a className="site-wordmark" href="#home">ERDINUS<span>.</span></a><span>A little space for things worth making and sharing.</span><div><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GITHUB</a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LINKEDIN</a><a href="/admin" aria-label="Admin login"><LockKeyhole size={13}/></a></div><small>© {new Date().getFullYear()} ERDINUS</small></footer>
+    <footer className="site-footer"><a className="site-wordmark" href="#home">ERDINUS<span>.</span></a><div><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GITHUB</a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LINKEDIN</a><a href="/admin" aria-label="Admin login"><LockKeyhole size={13}/></a></div><small>© {new Date().getFullYear()} ERDINUS</small></footer>
   </div>;
 }
 
