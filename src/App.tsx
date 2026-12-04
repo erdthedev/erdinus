@@ -69,7 +69,7 @@ function App() {
         <div className="classic-profile-wrap">
           <div className="classic-profile-frame">
             <div className="classic-profile-placeholder"><span>E.</span></div>
-            <div className="classic-profile-caption"><strong>Erdinus Chain</strong><span>Personal website</span></div>
+            <div className="classic-profile-caption"><strong>Erdinus</strong><span>Personal website</span></div>
           </div>
           <span className="classic-profile-decoration decoration-one"/>
           <span className="classic-profile-decoration decoration-two"/>
@@ -122,7 +122,7 @@ function App() {
       <section className="classic-section classic-timeline-section" id="experience">
         <div className="classic-section-title"><span>Pengalaman</span><h2>Pengalaman kerja.</h2></div>
         <div className="classic-timeline">
-          <article><span className="classic-period">2025 — Sekarang</span><div><h3>PT Lingkar Organik Indonesia</h3><p>Administrasi Keuangan & Dukungan TI</p><p className="classic-detail">Mengelola administrasi dan rekapitulasi keuangan, menggunakan Mekari Jurnal, serta membantu kebutuhan teknologi dan operasional.</p></div></article>
+          <article><span className="classic-period">2025 — Sekarang</span><div><h3>PT Lingkar Organik Indonesia</h3><p>Admin Akuntansi / Staf Keuangan dan Dukungan TI</p><p className="classic-detail">Mengelola administrasi dan rekapitulasi keuangan, menggunakan Mekari Jurnal, serta membantu kebutuhan teknologi dan operasional.</p></div></article>
           <article><span className="classic-period">2021 — 2023</span><div><h3>Lingkar Organik Indonesia</h3><p>Operasional Packing House</p><p className="classic-detail">Terlibat dalam kegiatan operasional, penanganan produk, pengemasan, dan pelabelan.</p></div></article>
         </div>
       </section>
@@ -135,10 +135,10 @@ function App() {
 
       {lab.length>0 && <section className="classic-section" id="lab"><div className="classic-section-title"><span>Lab</span><h2>Eksperimen kecil.</h2></div><div className="classic-blog-list">{lab.map(item=><article key={item.id}><div><span>{item.category || "Eksperimen"}</span><h3>{item.title}</h3><p>{item.description}</p></div><FlaskConical size={19}/></article>)}</div></section>}
 
-      <section className="classic-contact" id="contact"><div><span>Kontak</span><h2>Ada yang ingin<br/>dibicarakan?</h2><p>Silakan hubungi saya untuk diskusi, kolaborasi, atau sekadar bertukar ide.</p></div><div className="classic-contact-links"><a href="mailto:erdinus.chain@gmail.com">Email <ArrowUpRight size={17}/></a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17}/></a></div></section>
+      <section className="classic-contact" id="contact"><div><span>Kontak</span><h2>Ada yang ingin<br/>dibicarakan?</h2><p>Silakan hubungi saya untuk diskusi, kolaborasi, atau sekadar bertukar ide.</p></div><div className="classic-contact-links"><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17}/></a></div></section>
     </main>
 
-    <footer className="classic-footer"><a className="classic-brand" href="#home">ERDINUS<span>.</span></a><span>© {new Date().getFullYear()} Erdinus Chain</span><a href="#home">Kembali ke atas ↑</a><a className="classic-admin" href="/admin" aria-label="Admin"><LockKeyhole size={14}/></a></footer>
+    <footer className="classic-footer"><a className="classic-brand" href="#home">ERDINUS<span>.</span></a><span>© {new Date().getFullYear()} Erdinus</span><a href="#home">Kembali ke atas ↑</a><a className="classic-admin" href="/admin" aria-label="Admin"><LockKeyhole size={14}/></a></footer>
   </div>;
 }
 
