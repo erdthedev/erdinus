@@ -1,16 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Activity, ArrowUpRight, BookOpen, BriefcaseBusiness, Github, Home, Linkedin, LockKeyhole, LogOut, Menu, Moon, Plus, Pencil, Sun, Trash2, FlaskConical, UserRound, Sparkles } from "lucide-react";
+import { ArrowUpRight, BookOpen, BriefcaseBusiness, Github, Linkedin, LockKeyhole, LogOut, Menu, Moon, Plus, Pencil, Sun, Trash2, FlaskConical, X } from "lucide-react";
 import { demoLab, demoPosts, demoProjects, supabase, supabaseReady } from "./lib";
 import type { ContentItem, ContentKind } from "./lib";
-
-const sections = [
-  { id: "overview", label: "Overview", icon: Home },
-  { id: "about", label: "About", icon: UserRound },
-  { id: "work", label: "Projects", icon: BriefcaseBusiness },
-  { id: "journal", label: "Journal", icon: BookOpen },
-  { id: "lab", label: "Lab", icon: FlaskConical },
-  { id: "now", label: "Now", icon: Activity }
-];
 
 function App() {
   const [dark, setDark] = useState(() => localStorage.getItem("erdinus-theme") === "dark");
@@ -18,8 +9,6 @@ function App() {
   const [projects, setProjects] = useState<ContentItem[]>(demoProjects);
   const [posts, setPosts] = useState<ContentItem[]>(demoPosts);
   const [lab, setLab] = useState<ContentItem[]>(demoLab);
-  const [loading, setLoading] = useState(false);
-  const [active, setActive] = useState("overview");
   const isAdminPath = window.location.pathname.startsWith("/admin");
 
   useEffect(() => {
@@ -31,17 +20,15 @@ function App() {
     if (!supabase) return;
     let alive = true;
     const load = async () => {
-      setLoading(true);
       const [p, a, l] = await Promise.all([
         supabase!.from("projects").select("*").eq("published", true).not("slug", "in", '("lo-sales","lo-facility")').order("sort_order").order("created_at", { ascending: false }),
         supabase!.from("posts").select("*").eq("published", true).order("published_at", { ascending: false }),
         supabase!.from("lab_entries").select("*").eq("published", true).order("created_at", { ascending: false })
       ]);
       if (alive) {
-        if (!p.error && p.data) setProjects(p.data as ContentItem[]);
-        if (!a.error && a.data) setPosts(a.data as ContentItem[]);
-        if (!l.error && l.data) setLab(l.data as ContentItem[]);
-        setLoading(false);
+        if (!p.error && p.data?.length) setProjects(p.data as ContentItem[]);
+        if (!a.error && a.data?.length) setPosts(a.data as ContentItem[]);
+        if (!l.error && l.data?.length) setLab(l.data as ContentItem[]);
       }
     };
     void load();
@@ -50,74 +37,85 @@ function App() {
 
   if (isAdminPath) return <Admin dark={dark} setDark={setDark} />;
 
-  const jump = (id: string) => {
-    setActive(id);
-    setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  return <div className="personal-site">
+    <header className="site-header">
+      <a className="site-wordmark" href="#home">ERDINUS<span>.</span></a>
+      <button className="site-menu-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
+      <nav className={mobileOpen ? "site-nav site-nav-open" : "site-nav"}>
+        <a href="#home" onClick={() => setMobileOpen(false)}>Home</a>
+        <a href="#about" onClick={() => setMobileOpen(false)}>About</a>
+        <a href="#projects" onClick={() => setMobileOpen(false)}>Portfolio</a>
+        <a href="#journal" onClick={() => setMobileOpen(false)}>Journal</a>
+        <a href="#lab" onClick={() => setMobileOpen(false)}>Lab</a>
+        <a href="#contact" onClick={() => setMobileOpen(false)} className="nav-contact">Get in touch <ArrowUpRight size={14}/></a>
+      </nav>
+      <button className="site-theme" onClick={() => setDark(!dark)} aria-label="Toggle color theme">{dark ? <Sun size={17}/> : <Moon size={17}/>}</button>
+    </header>
 
-  return <div className="app-shell">
-    <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
-      <a className="brand" href="#overview" onClick={() => jump("overview")}><span className="brand-mark">E.</span><span>ERDINUS<small>PERSONAL SPACE</small></span></a>
-      <div className="side-label">WORKSPACE</div>
-      <nav className="side-nav">{sections.map(item => {
-        const Icon = item.icon;
-        return <button key={item.id} className={active === item.id ? "side-link active" : "side-link"} onClick={() => jump(item.id)}><Icon size={17}/><span>{item.label}</span>{item.id === "work" && <small>{projects.length}</small>}</button>;
-      })}</nav>
-      <div className="sidebar-bottom">
-        <div className="availability"><span className="status-dot"/><div><b>Available for ideas</b><small>Yogyakarta, Indonesia</small></div></div>
-        <a className="side-social" href="https://github.com/erdthedev" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>
-        <a className="side-social" href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>
-        <a className="admin-shortcut" href="/admin"><LockKeyhole size={14}/> Admin access</a>
-      </div>
-    </aside>
-    {mobileOpen && <button className="mobile-scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation"/>}
-    <div className="main-area">
-      <header className="app-topbar">
-        <div className="top-left"><button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={19}/></button><span className="breadcrumb">Workspace <span>/</span> {sections.find(s => s.id === active)?.label || "Overview"}</span></div>
-        <div className="top-right"><span className="live-chip"><i/> PERSONAL WEBSITE</span><button className="theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? <Sun size={17}/> : <Moon size={17}/>}</button><a className="avatar" href="#about">E</a></div>
-      </header>
-      <main className="dashboard-content">
-        <section id="overview" className="welcome-panel">
-          <div><div className="overline"><Sparkles size={14}/> YOUR SPACE ON THE INTERNET</div><h1>Hi, I’m Erdinus<span>.</span></h1><p>Informatics graduate, curious builder, and someone who enjoys turning ideas into useful digital things.</p><div className="welcome-actions"><button className="btn-primary" onClick={() => jump("work")}>Explore my work <ArrowUpRight size={16}/></button><button className="btn-secondary" onClick={() => jump("about")}>A little about me</button></div></div>
-          <div className="welcome-graphic"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="graphic-core">E<span>.</span></div><span className="graphic-caption">BUILD · EXPLORE · DOCUMENT</span></div>
-        </section>
+    <main>
+      <section className="personal-hero" id="home">
+        <div className="hero-copy">
+          <div className="hero-eyebrow"><span/> INDEPENDENT DEVELOPER & DIGITAL EXPLORER</div>
+          <h1>Building things<br/>for the <em>curious.</em></h1>
+          <p className="hero-intro">Hi, I’m Erdinus — an informatics graduate who enjoys building digital products, exploring ideas, and making technology feel a little more human.</p>
+          <div className="hero-links"><a className="hero-primary" href="#projects">Explore my work <ArrowUpRight size={16}/></a><a className="hero-text-link" href="#about">More about me <span>↗</span></a></div>
+          <div className="hero-meta"><span>BASED IN YOGYAKARTA, INDONESIA</span><span>AVAILABLE FOR COLLABORATION</span></div>
+        </div>
+        <div className="hero-art" aria-label="Abstract personal monogram artwork">
+          <div className="hero-art-grid"/>
+          <div className="hero-art-orbit orbit-a"/><div className="hero-art-orbit orbit-b"/>
+          <div className="hero-art-letter">E<span>.</span></div>
+          <div className="hero-art-note note-top">IDEAS INTO<br/>INTERFACES</div>
+          <div className="hero-art-note note-bottom">EST. 2026<br/>YOGYAKARTA</div>
+          <span className="hero-art-index">01 — 04</span>
+        </div>
+      </section>
 
-        <section className="metric-grid" aria-label="Website overview">
-          <article className="metric-card"><div className="metric-top"><span>SELECTED PROJECTS</span><BriefcaseBusiness size={16}/></div><strong>{String(projects.length).padStart(2,"0")}</strong><small><span className="metric-positive"><ArrowUpRight size={12}/> Active</span> things I’ve built</small></article>
-          <article className="metric-card"><div className="metric-top"><span>JOURNAL NOTES</span><BookOpen size={16}/></div><strong>{String(posts.length).padStart(2,"0")}</strong><small>Thoughts & reflections</small></article>
-          <article className="metric-card"><div className="metric-top"><span>LAB EXPERIMENTS</span><FlaskConical size={16}/></div><strong>{String(lab.length).padStart(2,"0")}</strong><small>Ideas in progress</small></article>
-          <article className="metric-card metric-status"><div className="metric-top"><span>CURRENT STATUS</span><Activity size={16}/></div><strong className="status-word"><i/> Exploring</strong><small>Learning something new every day</small></article>
-        </section>
+      <div className="intro-strip"><span> A PERSONAL CORNER OF THE INTERNET </span><span>DEVELOPMENT · DESIGN · THOUGHTS · EXPERIMENTS</span></div>
 
-        <section id="about" className="content-section">
-          <div className="section-title"><div><span className="section-kicker">01 / PROFILE</span><h2>A little about me</h2></div><span className="section-hint">THE PERSON BEHIND THE SCREEN</span></div>
-          <div className="about-card"><div className="about-monogram">E<span>.</span></div><div className="about-copy"><h3>Part builder, part observer.</h3><p>I’m an Informatics graduate based in Yogyakarta, Indonesia. My interests sit somewhere between software development, digital products, and the systems people use every day.</p><p>Outside of writing code, I work with operational and financial processes. That mix keeps me curious about how technology can make ordinary work feel a little simpler.</p><div className="skill-pills"><span>Web development</span><span>Digital products</span><span>Systems & operations</span><span>Finance operations</span></div></div><a className="card-arrow" href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><ArrowUpRight size={18}/></a></div>
-        </section>
+      <section className="site-section about-section" id="about">
+        <div className="section-aside"><span>01 / ABOUT</span><span>THE PERSON</span></div>
+        <div className="section-main about-main">
+          <div className="section-heading-row"><h2>A little context<br/><em>about me.</em></h2><span className="section-side-note">NOT JUST WHAT I BUILD,<br/>BUT WHY I BUILD IT.</span></div>
+          <div className="about-columns"><p className="about-lead">I’m interested in the space between technology and everyday life — where thoughtful ideas become useful things.</p><div><p>I’m an Informatics graduate based in Yogyakarta, Indonesia. My background combines software development with hands-on experience in operational and financial administration.</p><p>I like learning how things work, finding ways to make them simpler, and documenting what I discover along the way. This website is where those different interests meet.</p><div className="about-socials"><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer"><Github size={15}/> GitHub <ArrowUpRight size={13}/></a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer"><Linkedin size={15}/> LinkedIn <ArrowUpRight size={13}/></a></div></div></div>
+        </div>
+      </section>
 
-        <section id="work" className="content-section">
-          <div className="section-title"><div><span className="section-kicker">02 / SELECTED WORK</span><h2>Things I’ve put into motion</h2></div><span className="section-hint">{projects.length} PROJECTS</span></div>
-          <div className="project-grid">{projects.map((p, i) => <article className="project-card" key={p.id}><div className="project-card-head"><span className="project-index">0{i+1}</span><span className="project-category">{p.category || "PROJECT"}</span></div><div className="project-symbol">{p.title.slice(0,1)}</div><h3>{p.title}</h3><p>{p.description}</p><div className="project-card-foot"><span>{p.url ? "LIVE PROJECT" : "SELECTED WORK"}</span>{p.url ? <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`}><ArrowUpRight size={17}/></a> : <span className="no-link">IN PROGRESS</span>}</div></article>)}</div>
-          {projects.length === 0 && <div className="empty-state">Projects will appear here soon.</div>}
-        </section>
+      <section className="site-section projects-section" id="projects">
+        <div className="section-aside"><span>02 / PORTFOLIO</span><span>SELECTED WORK</span></div>
+        <div className="section-main">
+          <div className="section-heading-row"><h2>Things I’ve<br/><em>put into motion.</em></h2><p className="section-side-note">A SELECTION OF DIGITAL<br/>PRODUCTS & SIDE PROJECTS.</p></div>
+          <div className="portfolio-grid">{projects.map((p,i)=><article className="portfolio-card" key={p.id}>
+            <a className={i%2===0?"portfolio-visual visual-blue":"portfolio-visual visual-sand"} href={p.url || "#"} target={p.url?"_blank":undefined} rel={p.url?"noreferrer":undefined}>
+              <span className="portfolio-count">0{i+1} / SELECTED PROJECT</span><span className="portfolio-glyph">{p.title.slice(0,1)}</span><span className="portfolio-open"><ArrowUpRight size={18}/></span>
+            </a>
+            <div className="portfolio-info"><div><span className="portfolio-type">{p.category || "DIGITAL PROJECT"}</span><h3>{p.title}</h3><p>{p.description}</p></div><span className="portfolio-year">2026</span></div>
+          </article>)}</div>
+          {projects.length===0&&<p className="site-empty">Projects will be added here soon.</p>}
+        </div>
+      </section>
 
-        <section id="journal" className="content-section">
-          <div className="section-title"><div><span className="section-kicker">03 / JOURNAL</span><h2>Notes from the process</h2></div><span className="section-hint">THOUGHTS & REFLECTIONS</span></div>
-          <div className="journal-card">{posts.map(post => <article className="journal-entry" key={post.id}><div className="journal-date">{post.created_at ? new Date(post.created_at).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}) : "NOTE"}</div><div><h3>{post.title}</h3><p>{post.description}</p></div>{post.url ? <a href={post.url} target="_blank" rel="noreferrer"><ArrowUpRight size={17}/></a> : <span className="journal-dash">—</span>}</article>)}{posts.length === 0 && <p className="empty-state">Belum ada tulisan yang diterbitkan.</p>}</div>
-        </section>
+      <section className="site-section journal-section" id="journal">
+        <div className="section-aside"><span>03 / JOURNAL</span><span>WORDS & NOTES</span></div>
+        <div className="section-main">
+          <div className="section-heading-row"><h2>Thoughts along<br/><em>the way.</em></h2><span className="section-side-note">OCCASIONAL NOTES ON<br/>WORK, LIFE & CURIOSITY.</span></div>
+          <div className="journal-list">{posts.map(post=><article className="journal-row" key={post.id}><span className="journal-date">{post.created_at?new Date(post.created_at).toLocaleDateString("en-US",{day:"2-digit",month:"short",year:"numeric"}):"NOTE"}</span><div><span className="journal-category">{post.category || "REFLECTION"}</span><h3>{post.title}</h3><p>{post.description}</p></div><a href={post.url || "#"} aria-label={`Read ${post.title}`}><ArrowUpRight size={18}/></a></article>)}</div>
+          {posts.length===0&&<p className="site-empty">The first entry is still being written.</p>}
+        </div>
+      </section>
 
-        <section id="lab" className="content-section">
-          <div className="section-title"><div><span className="section-kicker">04 / THE LAB</span><h2>Experiments & explorations</h2></div><span className="section-hint">WORK IN PROGRESS</span></div>
-          <div className="lab-grid">{lab.map((item, i) => <article className="lab-card" key={item.id}><div className="lab-card-top"><span>EXPERIMENT 0{i+1}</span><FlaskConical size={17}/></div><h3>{item.title}</h3><p>{item.description}</p><span className="lab-tag">{item.category || "Exploration"}</span></article>)}</div>
-          {lab.length === 0 && <div className="empty-state">Experiments will appear here soon.</div>}
-        </section>
+      <section className="site-section lab-section" id="lab">
+        <div className="section-aside"><span>04 / THE LAB</span><span>IN PROGRESS</span></div>
+        <div className="section-main">
+          <div className="section-heading-row"><h2>A place to<br/><em>try things out.</em></h2><span className="section-side-note">SMALL EXPERIMENTS.<br/>OPEN-ENDED CURIOSITY.</span></div>
+          <div className="lab-list">{lab.map((item,i)=><article className="lab-row" key={item.id}><span className="lab-number">0{i+1}</span><div><h3>{item.title}</h3><p>{item.description}</p></div><span className="lab-category">{item.category || "EXPLORATION"}</span><FlaskConical size={18}/></article>)}</div>
+        </div>
+      </section>
 
-        <section id="now" className="now-card"><div><span className="section-kicker">05 / NOW</span><h2>Building useful things.<br/><em>Learning as I go.</em></h2><p>Currently focused on improving my craft in web development, exploring product ideas, and documenting the process.</p></div><div className="now-side"><span className="now-pulse"/><b>Currently exploring</b><small>2026 — PRESENT</small><span className="now-decoration">E.</span></div></section>
+      <section className="contact-panel" id="contact"><div><span className="contact-kicker">HAVE SOMETHING IN MIND?</span><h2>Let’s make<br/><em>something meaningful.</em></h2></div><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">Get in touch <ArrowUpRight size={18}/></a><span className="contact-watermark">E.</span></section>
+    </main>
 
-        <footer className="dashboard-footer"><a className="footer-brand" href="#overview">ERDINUS<span>®</span></a><span>A SPACE TO BUILD, EXPLORE, AND DOCUMENT.</span><span>© {new Date().getFullYear()} ERDINUS</span><a href="#overview">BACK TO TOP ↑</a></footer>
-      </main>
-    </div>
-    {loading && <div className="loading-toast">Syncing content…</div>}
+    <footer className="site-footer"><a className="site-wordmark" href="#home">ERDINUS<span>.</span></a><span>A SPACE TO BUILD, EXPLORE, AND DOCUMENT.</span><div><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">GITHUB</a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">LINKEDIN</a><a href="/admin" aria-label="Admin login"><LockKeyhole size={13}/></a></div><small>© {new Date().getFullYear()} ERDINUS</small></footer>
   </div>;
 }
 
