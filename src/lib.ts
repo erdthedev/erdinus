@@ -20,9 +20,7 @@ export type ContentItem = {
 
 export const demoProjects: ContentItem[] = [
   { id: "p1", title: "ERDIXO", slug: "erdixo", description: "A collection of practical digital tools for everyday creative work.", category: "Digital tools", url: "https://erdixo.pages.dev", published: true },
-  { id: "p2", title: "MONTRA", slug: "montra", description: "A personal finance tracker built to make everyday money decisions clearer.", category: "Finance", url: "https://montra.my.id", published: true },
-  { id: "p3", title: "LO SALES", slug: "lo-sales", description: "An internal sales-document workflow for Lingkar Organik.", category: "Business system", published: true },
-  { id: "p4", title: "LO FACILITY", slug: "lo-facility", description: "A lightweight facility and operations management system.", category: "Operations", url: "https://lo-facility.vercel.app", published: true }
+  { id: "p2", title: "MONTRA", slug: "montra", description: "A personal finance tracker built to make everyday money decisions clearer.", category: "Finance", url: "https://montra.my.id", published: true }
 ];
 export const demoPosts: ContentItem[] = [
   { id: "a1", title: "Membangun sesuatu, satu langkah kecil", slug: "membangun-sesuatu", description: "Catatan tentang proses belajar, merancang, dan menyelesaikan sesuatu tanpa harus terburu-buru.", category: "Notes", published: true, created_at: "2026-11-20" },
