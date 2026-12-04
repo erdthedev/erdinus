@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Asterisk, Github, Instagram, Linkedin, Mail, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Asterisk, Github, Linkedin, Menu, Moon, Sun, X } from 'lucide-react'
 import { experiments, journal, projects } from './data'
 
 const navItems = ['About', 'Work', 'Journal', 'Lab', 'Now']
@@ -23,7 +23,7 @@ function App() {
         </nav>
         <div className="top-actions">
           <button className="icon-button theme-toggle" aria-label="Toggle theme" onClick={() => setDark(!dark)}>{dark ? <Sun size={17} /> : <Moon size={17} />}</button>
-          <a className="contact-pill" href="mailto:hello@erdinus.web.id">Let’s talk <ArrowUpRight size={14} /></a>
+          <a className="contact-pill" href="https://github.com/erdthedev" target="_blank" rel="noreferrer">Let’s talk <ArrowUpRight size={14} /></a>
           <button className="icon-button mobile-menu-button" aria-label="Toggle menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
       </header>
