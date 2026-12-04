@@ -148,3 +148,72 @@ html[data-theme=dark] .personal-site .hero-art-letter{color:#eaf4ff}
  .personal-site .contact-panel h2{font-size:42px}
  .personal-site .site-footer>span,.personal-site .site-footer small,.personal-site .site-footer>div a{font-size:8px}
 }
+
+
+
+/* Final personality pass: warmer surfaces, confident type, and subtle motion */
+.personal-site{
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(67,141,227,.055),transparent 30%),
+    var(--site-bg);
+}
+.personal-site .hero-eyebrow{
+  font-size:12px;letter-spacing:0;color:var(--site-ink);font-weight:700;
+  box-shadow:0 3px 14px rgba(20,30,45,.035)
+}
+.personal-site .hero-eyebrow span{background:#48a77a}
+.personal-site .hero-copy h1{max-width:760px;text-wrap:balance}
+.personal-site .hero-intro{font-size:18px;max-width:560px}
+.personal-site .hero-art{
+  overflow:hidden;isolation:isolate;
+  background-image:
+    radial-gradient(circle at 78% 22%,rgba(255,255,255,.72),transparent 25%),
+    linear-gradient(145deg,#e5f2fc 0%,#d5e8f7 54%,#c4ddf2 100%);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.personal-site .hero-art:hover{transform:translateY(-5px);box-shadow:0 28px 65px #315c8025}
+.personal-site .hero-art-grid{opacity:.38}
+.personal-site .hero-art-letter{text-shadow:0 12px 24px rgba(28,60,88,.08)}
+.personal-site .intro-strip{
+  border-top:1px solid var(--site-line);border-bottom:1px solid var(--site-line);
+  font-family:"DM Sans",sans-serif;font-size:13px;letter-spacing:0;color:var(--site-muted);
+}
+.personal-site .section-aside{font:600 13px "DM Sans",sans-serif;letter-spacing:0;color:var(--site-muted)}
+.personal-site .section-aside span:first-child{color:var(--site-ink);font-weight:700}
+.personal-site .section-side-note{font:500 13px/1.65 "DM Sans",sans-serif;letter-spacing:0;color:var(--site-muted)}
+.personal-site .section-heading-row h2{font-size:clamp(44px,4.6vw,64px)}
+.personal-site .portfolio-card{transition:transform .25s ease}
+.personal-site .portfolio-card:hover{transform:translateY(-6px)}
+.personal-site .portfolio-visual{position:relative;overflow:hidden}
+.personal-site .portfolio-visual:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 52%);
+}
+.personal-site .portfolio-count,.personal-site .portfolio-type,.personal-site .portfolio-year{
+  font:600 11px "DM Sans",sans-serif;letter-spacing:0;
+}
+.personal-site .portfolio-glyph{transition:transform .35s ease}
+.personal-site .portfolio-card:hover .portfolio-glyph{transform:scale(1.07) rotate(-4deg)}
+.personal-site .journal-date,.personal-site .journal-category{
+  font:600 12px "DM Sans",sans-serif;letter-spacing:0;color:var(--site-muted)
+}
+.personal-site .lab-number,.personal-site .lab-category{
+  font:600 12px "DM Sans",sans-serif;letter-spacing:0;color:var(--site-muted)
+}
+.personal-site .contact-panel{
+  box-shadow:0 18px 55px rgba(44,91,130,.09);
+  background:
+    radial-gradient(circle at 88% 15%,rgba(255,255,255,.75),transparent 25%),
+    linear-gradient(120deg,#e5f2fc,#cfe4f6);
+}
+.personal-site .contact-watermark{font-family:"Manrope",sans-serif;font-weight:800;opacity:.09}
+.personal-site .site-footer>span,.personal-site .site-footer small,.personal-site .site-footer>div a{
+  font:600 12px "DM Sans",sans-serif;letter-spacing:0;color:var(--site-muted)
+}
+.personal-site a,.personal-site button{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
+@media(max-width:640px){
+ .personal-site .hero-intro{font-size:15px}
+ .personal-site .intro-strip{font-size:11px;line-height:1.6}
+ .personal-site .section-aside{font-size:12px}
+ .personal-site .section-side-note{font-size:12px}
+}
