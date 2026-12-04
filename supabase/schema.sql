@@ -119,10 +119,11 @@ for delete to authenticated using (bucket_id = 'erdinus-media' and public.is_adm
 -- Seed initial portfolio projects. Existing slugs are not overwritten.
 insert into public.projects (title, slug, description, category, url, published, sort_order) values
 ('ERDIXO','erdixo','A collection of practical digital tools for everyday creative work.','Digital tools','https://erdixo.pages.dev',true,1),
-('MONTRA','montra','A personal finance tracker built to make everyday money decisions clearer.','Finance','https://montra.my.id',true,2),
-('LO SALES','lo-sales','An internal sales-document workflow for Lingkar Organik.','Business system',null,true,3),
-('LO FACILITY','lo-facility','A lightweight facility and operations management system.','Operations','https://lo-facility.vercel.app',true,4)
+('MONTRA','montra','A personal finance tracker built to make everyday money decisions clearer.','Finance','https://montra.my.id',true,2)
 on conflict (slug) do nothing;
+
+-- Remove projects that are no longer part of the public portfolio.
+delete from public.projects where slug in ('lo-sales', 'lo-facility');
 
 -- After creating your account in Supabase Authentication > Users,
 -- copy its UUID and run:
