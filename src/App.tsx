@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowUpRight, BookOpen, BriefcaseBusiness, Github, Linkedin, LockKeyhole, LogOut, Menu, Moon, Plus, Pencil, Sun, Trash2, FlaskConical, X } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, LockKeyhole, LogOut, Menu, Moon, Plus, Pencil, Sun, Trash2, FlaskConical, X } from "lucide-react";
 import { demoLab, demoPosts, demoProjects, supabase, supabaseReady } from "./lib";
 import type { ContentItem, ContentKind } from "./lib";
 
