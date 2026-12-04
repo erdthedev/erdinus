@@ -1,9 +1,16 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Menu, Moon, Sun, X, LockKeyhole, LogOut, Plus, Pencil, Trash2 } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowUpRight, BookOpen, BriefcaseBusiness, Github, Home, Layers3, Linkedin, LockKeyhole, LogOut, Menu, Moon, Plus, Pencil, Sun, Trash2, X, FlaskConical, UserRound, Sparkles } from "lucide-react";
 import { demoLab, demoPosts, demoProjects, supabase, supabaseReady } from "./lib";
 import type { ContentItem, ContentKind } from "./lib";
 
-const nav = [{ label: "About", id: "about" }, { label: "Work", id: "work" }, { label: "Journal", id: "journal" }, { label: "Lab", id: "lab" }, { label: "Now", id: "now" }];
+const sections = [
+  { id: "overview", label: "Overview", icon: Home },
+  { id: "about", label: "About", icon: UserRound },
+  { id: "work", label: "Projects", icon: BriefcaseBusiness },
+  { id: "journal", label: "Journal", icon: BookOpen },
+  { id: "lab", label: "Lab", icon: FlaskConical },
+  { id: "now", label: "Now", icon: Activity }
+];
 
 function App() {
   const [dark, setDark] = useState(() => localStorage.getItem("erdinus-theme") === "dark");
@@ -12,6 +19,7 @@ function App() {
   const [posts, setPosts] = useState<ContentItem[]>(demoPosts);
   const [lab, setLab] = useState<ContentItem[]>(demoLab);
   const [loading, setLoading] = useState(false);
+  const [active, setActive] = useState("overview");
   const isAdminPath = window.location.pathname.startsWith("/admin");
 
   useEffect(() => {
@@ -21,15 +29,15 @@ function App() {
 
   useEffect(() => {
     if (!supabase) return;
-    let active = true;
+    let alive = true;
     const load = async () => {
       setLoading(true);
       const [p, a, l] = await Promise.all([
-        supabase!.from("projects").select("*").eq("published", true).order("sort_order").order("created_at", { ascending: false }),
+        supabase!.from("projects").select("*").eq("published", true).not("slug", "in", '("lo-sales","lo-facility")').order("sort_order").order("created_at", { ascending: false }),
         supabase!.from("posts").select("*").eq("published", true).order("published_at", { ascending: false }),
         supabase!.from("lab_entries").select("*").eq("published", true).order("created_at", { ascending: false })
       ]);
-      if (active) {
+      if (alive) {
         if (!p.error && p.data) setProjects(p.data as ContentItem[]);
         if (!a.error && a.data) setPosts(a.data as ContentItem[]);
         if (!l.error && l.data) setLab(l.data as ContentItem[]);
@@ -37,63 +45,80 @@ function App() {
       }
     };
     void load();
-    return () => { active = false; };
+    return () => { alive = false; };
   }, []);
 
   if (isAdminPath) return <Admin dark={dark} setDark={setDark} />;
-  return <div className="site-shell">
-    <header className="topbar wrap">
-      <a className="wordmark" href="#top" aria-label="Erdinus home">ERDINUS<span>®</span></a>
-      <nav className="desktop-nav">{nav.map(n => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}</nav>
-      <div className="top-actions">
-        <button className="icon-btn" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? <Sun size={17}/> : <Moon size={17}/>}</button>
-        <a className="contact-pill" href="#contact">Let’s talk <ArrowUpRight size={15}/></a>
-        <button className="icon-btn mobile-toggle" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
+
+  const jump = (id: string) => {
+    setActive(id);
+    setMobileOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return <div className="app-shell">
+    <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
+      <a className="brand" href="#overview" onClick={() => jump("overview")}><span className="brand-mark">E.</span><span>ERDINUS<small>PERSONAL SPACE</small></span></a>
+      <div className="side-label">WORKSPACE</div>
+      <nav className="side-nav">{sections.map(item => {
+        const Icon = item.icon;
+        return <button key={item.id} className={active === item.id ? "side-link active" : "side-link"} onClick={() => jump(item.id)}><Icon size={17}/><span>{item.label}</span>{item.id === "work" && <small>{projects.length}</small>}</button>;
+      })}</nav>
+      <div className="sidebar-bottom">
+        <div className="availability"><span className="status-dot"/><div><b>Available for ideas</b><small>Yogyakarta, Indonesia</small></div></div>
+        <a className="side-social" href="https://github.com/erdthedev" target="_blank" rel="noreferrer"><Github size={16}/> GitHub <ArrowUpRight size={13}/></a>
+        <a className="side-social" href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer"><Linkedin size={16}/> LinkedIn <ArrowUpRight size={13}/></a>
+        <a className="admin-shortcut" href="/admin"><LockKeyhole size={14}/> Admin access</a>
       </div>
-    </header>
-    {mobileOpen && <nav className="mobile-nav">{nav.map(n => <a key={n.id} href={`#${n.id}`} onClick={() => setMobileOpen(false)}>{n.label}</a>)}<a href="#contact" onClick={() => setMobileOpen(false)}>Contact</a></nav>}
-    <main id="top">
-      <section className="hero wrap">
-        <div className="eyebrow"><span className="status-dot"/> PERSONAL WEBSITE <span className="mono">/ EST. 2026</span></div>
-        <h1>A space to <em>build,</em><br/>explore & document.</h1>
-        <div className="hero-bottom">
-          <p className="hero-copy">Hi, I’m Erdinus — an informatics graduate interested in technology, thoughtful systems, and the little details that make things work.</p>
-          <a className="round-link" href="#about" aria-label="Scroll to about"><ArrowDown size={20}/></a>
-        </div>
-        <div className="hero-index mono"><span>01 — INTRODUCTION</span><span>YOGYAKARTA, INDONESIA</span></div>
-      </section>
+    </aside>
+    {mobileOpen && <button className="mobile-scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation"/>}
+    <div className="main-area">
+      <header className="app-topbar">
+        <div className="top-left"><button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={19}/></button><span className="breadcrumb">Workspace <span>/</span> {sections.find(s => s.id === active)?.label || "Overview"}</span></div>
+        <div className="top-right"><span className="live-chip"><i/> PERSONAL WEBSITE</span><button className="theme-toggle" onClick={() => setDark(!dark)} aria-label="Toggle theme">{dark ? <Sun size={17}/> : <Moon size={17}/>}</button><a className="avatar" href="#about">E</a></div>
+      </header>
+      <main className="dashboard-content">
+        <section id="overview" className="welcome-panel">
+          <div><div className="overline"><Sparkles size={14}/> YOUR SPACE ON THE INTERNET</div><h1>Hi, I’m Erdinus<span>.</span></h1><p>Informatics graduate, curious builder, and someone who enjoys turning ideas into useful digital things.</p><div className="welcome-actions"><button className="btn-primary" onClick={() => jump("work")}>Explore my work <ArrowUpRight size={16}/></button><button className="btn-secondary" onClick={() => jump("about")}>A little about me</button></div></div>
+          <div className="welcome-graphic"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="graphic-core">E<span>.</span></div><span className="graphic-caption">BUILD · EXPLORE · DOCUMENT</span></div>
+        </section>
 
-      <section className="intro-band"><div className="wrap intro-grid"><span className="section-no mono">A NOTE</span><p>I like turning ideas into useful things — from digital products and internal tools to notes about what I’m learning along the way.</p><span className="intro-mark">✳</span></div></section>
+        <section className="metric-grid" aria-label="Website overview">
+          <article className="metric-card"><div className="metric-top"><span>SELECTED PROJECTS</span><BriefcaseBusiness size={16}/></div><strong>{String(projects.length).padStart(2,"0")}</strong><small><span className="metric-positive"><ArrowUpRight size={12}/> Active</span> things I’ve built</small></article>
+          <article className="metric-card"><div className="metric-top"><span>JOURNAL NOTES</span><BookOpen size={16}/></div><strong>{String(posts.length).padStart(2,"0")}</strong><small>Thoughts & reflections</small></article>
+          <article className="metric-card"><div className="metric-top"><span>LAB EXPERIMENTS</span><FlaskConical size={16}/></div><strong>{String(lab.length).padStart(2,"0")}</strong><small>Ideas in progress</small></article>
+          <article className="metric-card metric-status"><div className="metric-top"><span>CURRENT STATUS</span><Activity size={16}/></div><strong className="status-word"><i/> Exploring</strong><small>Learning something new every day</small></article>
+        </section>
 
-      <section id="about" className="section wrap">
-        <SectionHead number="01" label="A LITTLE ABOUT ME" title="Curious by nature."/>
-        <div className="about-grid">
-          <p className="display-copy">Part builder,<br/>part <em>observer.</em></p>
-          <div className="about-body"><p>I’m an Informatics graduate based in Yogyakarta, Indonesia. My interests sit somewhere between software development, digital products, and the systems people use every day.</p><p>Outside of writing code, I work with operational and financial processes. That mix keeps me curious about how technology can make ordinary work feel a little simpler.</p><div className="text-link-row"><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer">More about me <ArrowUpRight size={15}/></a><span className="mono">INFORMATICS / SYSTEMS / DESIGN</span></div></div>
-        </div>
-      </section>
+        <section id="about" className="content-section">
+          <div className="section-title"><div><span className="section-kicker">01 / PROFILE</span><h2>A little about me</h2></div><span className="section-hint">THE PERSON BEHIND THE SCREEN</span></div>
+          <div className="about-card"><div className="about-monogram">E<span>.</span></div><div className="about-copy"><h3>Part builder, part observer.</h3><p>I’m an Informatics graduate based in Yogyakarta, Indonesia. My interests sit somewhere between software development, digital products, and the systems people use every day.</p><p>Outside of writing code, I work with operational and financial processes. That mix keeps me curious about how technology can make ordinary work feel a little simpler.</p><div className="skill-pills"><span>Web development</span><span>Digital products</span><span>Systems & operations</span><span>Finance operations</span></div></div><a className="card-arrow" href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><ArrowUpRight size={18}/></a></div>
+        </section>
 
-      <section id="work" className="section wrap">
-        <SectionHead number="02" label="SELECTED WORK" title="Things I’ve put into motion."/>
-        <div className="section-note"><span>Selected projects & ongoing work</span><span className="mono">{String(projects.length).padStart(2,"0")} PROJECTS</span></div>
-        <div className="project-list">{projects.map((p,i)=><article className="project-row" key={p.id}><span className="project-number mono">{String(i+1).padStart(2,"0")}</span><div className="project-main"><h3>{p.title}</h3><p>{p.description}</p><span className="tag">{p.category || "Project"}</span></div><a className="project-arrow" href={p.url || "#contact"} target={p.url ? "_blank" : undefined} rel="noreferrer" aria-label={`Open ${p.title}`}><ArrowUpRight/></a></article>)}</div>
-      </section>
+        <section id="work" className="content-section">
+          <div className="section-title"><div><span className="section-kicker">02 / SELECTED WORK</span><h2>Things I’ve put into motion</h2></div><span className="section-hint">{projects.length} PROJECTS</span></div>
+          <div className="project-grid">{projects.map((p, i) => <article className="project-card" key={p.id}><div className="project-card-head"><span className="project-index">0{i+1}</span><span className="project-category">{p.category || "PROJECT"}</span></div><div className="project-symbol">{p.title.slice(0,1)}</div><h3>{p.title}</h3><p>{p.description}</p><div className="project-card-foot"><span>{p.url ? "LIVE PROJECT" : "SELECTED WORK"}</span>{p.url ? <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`}><ArrowUpRight size={17}/></a> : <span className="no-link">IN PROGRESS</span>}</div></article>)}</div>
+          {projects.length === 0 && <div className="empty-state">Projects will appear here soon.</div>}
+        </section>
 
-      <section id="journal" className="section journal-section"><div className="wrap"><SectionHead number="03" label="JOURNAL" title="Thoughts along the way."/><div className="journal-list">{posts.map((p)=><a className="journal-row" href={p.url || `#journal-${p.slug}`} key={p.id}><span className="mono journal-date">{p.created_at ? new Date(p.created_at).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}) : "NOTE"}</span><div><h3>{p.title}</h3><p>{p.description}</p></div><ArrowUpRight size={19}/></a>)}</div>{posts.length===0&&<p className="muted">Belum ada tulisan yang diterbitkan.</p>}</div></section>
+        <section id="journal" className="content-section">
+          <div className="section-title"><div><span className="section-kicker">03 / JOURNAL</span><h2>Notes from the process</h2></div><span className="section-hint">THOUGHTS & REFLECTIONS</span></div>
+          <div className="journal-card">{posts.map(post => <article className="journal-entry" key={post.id}><div className="journal-date">{post.created_at ? new Date(post.created_at).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}) : "NOTE"}</div><div><h3>{post.title}</h3><p>{post.description}</p></div>{post.url ? <a href={post.url} target="_blank" rel="noreferrer"><ArrowUpRight size={17}/></a> : <span className="journal-dash">—</span>}</article>)}{posts.length === 0 && <p className="empty-state">Belum ada tulisan yang diterbitkan.</p>}</div>
+        </section>
 
-      <section id="lab" className="section wrap"><SectionHead number="04" label="THE LAB" title="A place for unfinished ideas."/><div className="lab-grid">{lab.map((item,i)=><article className="lab-card" key={item.id}><div className="lab-card-top"><span className="mono">EXPERIMENT / {String(i+1).padStart(2,"0")}</span><ArrowUpRight size={17}/></div><h3>{item.title}</h3><p>{item.description}</p><span className="tag">{item.category || "Exploration"}</span></article>)}</div></section>
+        <section id="lab" className="content-section">
+          <div className="section-title"><div><span className="section-kicker">04 / THE LAB</span><h2>Experiments & explorations</h2></div><span className="section-hint">WORK IN PROGRESS</span></div>
+          <div className="lab-grid">{lab.map((item, i) => <article className="lab-card" key={item.id}><div className="lab-card-top"><span>EXPERIMENT 0{i+1}</span><FlaskConical size={17}/></div><h3>{item.title}</h3><p>{item.description}</p><span className="lab-tag">{item.category || "Exploration"}</span></article>)}</div>
+          {lab.length === 0 && <div className="empty-state">Experiments will appear here soon.</div>}
+        </section>
 
-      <section id="now" className="now-band"><div className="wrap now-grid"><span className="mono section-no">05 / NOW</span><div><div className="now-status"><span className="status-dot"/> CURRENTLY EXPLORING</div><h2>Building useful things.<br/><em>Learning as I go.</em></h2><p>Currently focused on improving my craft in web development, exploring product ideas, and documenting the process.</p></div><span className="now-year mono">2026<br/>— PRESENT</span></div></section>
+        <section id="now" className="now-card"><div><span className="section-kicker">05 / NOW</span><h2>Building useful things.<br/><em>Learning as I go.</em></h2><p>Currently focused on improving my craft in web development, exploring product ideas, and documenting the process.</p></div><div className="now-side"><span className="now-pulse"/><b>Currently exploring</b><small>2026 — PRESENT</small><span className="now-decoration">E.</span></div></section>
 
-      <section id="contact" className="section wrap contact-section"><span className="mono section-no">06 / CONTACT</span><div className="contact-grid"><h2>Have something<br/>in <em>mind?</em></h2><div><p>Always open to thoughtful conversations, interesting collaborations, and ideas worth exploring.</p><a className="contact-link" href="https://github.com/erdthedev" target="_blank" rel="noreferrer">Find me on GitHub <ArrowUpRight/></a><div className="social-links"><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a></div></div></div></section>
-    </main>
-    <footer className="footer wrap"><a className="wordmark" href="#top">ERDINUS<span>®</span></a><span className="mono">A SPACE TO BUILD, EXPLORE, AND DOCUMENT.</span><span className="mono">© {new Date().getFullYear()} ERDINUS</span></footer>
-    {loading && <span className="loading-indicator">Updating content…</span>}
+        <footer className="dashboard-footer"><a className="footer-brand" href="#overview">ERDINUS<span>®</span></a><span>A SPACE TO BUILD, EXPLORE, AND DOCUMENT.</span><span>© {new Date().getFullYear()} ERDINUS</span><a href="#overview">BACK TO TOP ↑</a></footer>
+      </main>
+    </div>
+    {loading && <div className="loading-toast">Syncing content…</div>}
   </div>;
-}
-
-function SectionHead({number,label,title}:{number:string;label:string;title:string}) {
-  return <div className="section-head"><div className="section-meta mono"><span>{number}</span><span>{label}</span></div><h2>{title}</h2></div>;
 }
 
 function Admin({dark,setDark}:{dark:boolean;setDark:(v:boolean)=>void}) {
@@ -136,7 +161,7 @@ function Admin({dark,setDark}:{dark:boolean;setDark:(v:boolean)=>void}) {
   const heading=useMemo(()=>kind==="projects"?"Projects":kind==="posts"?"Journal":"Lab entries",[kind]);
   const login=async(e:FormEvent)=>{
     e.preventDefault();setError("");
-    if(!supabase){setError("Supabase belum dikonfigurasi. Isi file environment terlebih dahulu.");return;}
+    if(!supabase){setError("Supabase belum dikonfigurasi. Tambahkan environment variables di Cloudflare Pages.");return;}
     const {error:err}=await supabase.auth.signInWithPassword({email,password});
     if(err)setError(err.message);
   };
@@ -158,8 +183,8 @@ function Admin({dark,setDark}:{dark:boolean;setDark:(v:boolean)=>void}) {
   };
   const logout=async()=>{await supabase?.auth.signOut();setSession(null);setAllowed(false);};
   if(checking)return <div className="admin-screen"><p>Memeriksa sesi…</p></div>;
-  if(!session||!allowed)return <div className="admin-screen"><div className="admin-login"><a className="wordmark" href="/">ERDINUS<span>®</span></a><div className="login-icon"><LockKeyhole/></div><span className="mono">PRIVATE AREA / ADMIN</span><h1>Welcome<br/><em>back.</em></h1><p>Masuk untuk mengelola konten website.</p>{!supabaseReady&&<div className="notice warning">Supabase belum terhubung. Lengkapi konfigurasi environment terlebih dahulu.</div>}<form onSubmit={login}><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="primary-btn" type="submit">Sign in <ArrowUpRight size={16}/></button></form>{error&&<p className="error-text">{error}</p>}<a className="back-link" href="/">← Back to website</a></div></div>;
-  return <div className="admin-shell"><header className="admin-top"><a className="wordmark" href="/">ERDINUS<span>®</span></a><span className="mono">CONTENT MANAGEMENT</span><div><button className="icon-btn" onClick={()=>setDark(!dark)}>{dark?<Sun/>:<Moon/>}</button><button className="icon-btn" onClick={logout} aria-label="Sign out"><LogOut/></button></div></header><div className="admin-layout"><aside className="admin-sidebar"><span className="mono">WORKSPACE</span>{(["projects","posts","lab_entries"] as ContentKind[]).map(k=><button className={kind===k?"active":""} key={k} onClick={()=>{setKind(k);setEditing(null);}}>{k==="projects"?"Projects":k==="posts"?"Journal":"Lab"}</button>)}<a href="/">← View website</a></aside><main className="admin-main"><div className="admin-heading"><div><span className="mono">MANAGE CONTENT</span><h1>{heading}</h1></div><button className="primary-btn" onClick={()=>{setEditing(null);setForm({title:"",slug:"",description:"",category:"",url:"",cover_image:"",published:true});}}><Plus size={16}/> New item</button></div>{notice&&<div className="notice">{notice}</div>}{error&&<p className="error-text">{error}</p>}<div className="admin-content-grid"><section className="admin-items">{items.map(item=><article className="admin-item" key={item.id}><div><span className={`publish-state ${item.published?"published":""}`}>{item.published?"Published":"Draft"}</span><h3>{item.title}</h3><p>{item.description}</p></div><div className="admin-item-actions"><button className="icon-btn" onClick={()=>startEdit(item)} aria-label="Edit"><Pencil size={16}/></button><button className="icon-btn danger" onClick={()=>void remove(item.id)} aria-label="Delete"><Trash2 size={16}/></button></div></article>)}{items.length===0&&<p className="muted">Belum ada konten. Tambahkan item pertama.</p>}</section><form className="editor-form" onSubmit={save}><span className="mono">{editing?"EDIT ITEM":"NEW ITEM"}</span><h2>{editing?"Update content":"Create content"}</h2><label>Title<input value={form.title} onChange={e=>setForm({...form,title:e.target.value})} required/></label><label>Slug<input value={form.slug} onChange={e=>setForm({...form,slug:e.target.value})} placeholder="otomatis-dari-judul"/></label><label>Description<textarea rows={4} value={form.description} onChange={e=>setForm({...form,description:e.target.value})} required/></label><label>Category<input value={form.category} onChange={e=>setForm({...form,category:e.target.value})}/></label><label>Link / URL<input type="url" value={form.url} onChange={e=>setForm({...form,url:e.target.value})} placeholder="https://"/></label><label>Cover image URL<input type="url" value={form.cover_image} onChange={e=>setForm({...form,cover_image:e.target.value})} placeholder="https://"/></label><label className="check-label"><input type="checkbox" checked={form.published} onChange={e=>setForm({...form,published:e.target.checked})}/> Publish immediately</label><button className="primary-btn" disabled={busy} type="submit">{busy?"Saving…":"Save content"} <ArrowUpRight size={16}/></button>{editing&&<button className="plain-btn" type="button" onClick={()=>setEditing(null)}>Cancel edit</button>}</form></div></main></div></div>;
+  if(!session||!allowed)return <div className="admin-screen"><div className="admin-login"><a className="brand" href="/"><span className="brand-mark">E.</span><span>ERDINUS<small>PERSONAL SPACE</small></span></a><div className="login-icon"><LockKeyhole/></div><span className="section-kicker">PRIVATE AREA / ADMIN</span><h1>Welcome<br/><em>back.</em></h1><p>Masuk untuk mengelola konten website.</p>{!supabaseReady&&<div className="notice warning">Supabase belum terhubung. Tambahkan VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY di Cloudflare Pages, lalu deploy ulang.</div>}<form onSubmit={login}><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button className="btn-primary" type="submit">Sign in <ArrowUpRight size={16}/></button></form>{error&&<p className="error-text">{error}</p>}<a className="back-link" href="/">← Back to website</a></div></div>;
+  return <div className="admin-shell"><header className="admin-top"><a className="brand" href="/"><span className="brand-mark">E.</span><span>ERDINUS<small>CONTENT STUDIO</small></span></a><span className="section-kicker">CONTENT MANAGEMENT</span><div><button className="theme-toggle" onClick={()=>setDark(!dark)}>{dark?<Sun/>:<Moon/>}</button><button className="theme-toggle" onClick={logout} aria-label="Sign out"><LogOut/></button></div></header><div className="admin-layout"><aside className="admin-sidebar"><span className="section-kicker">WORKSPACE</span>{(["projects","posts","lab_entries"] as ContentKind[]).map(k=><button className={kind===k?"active":""} key={k} onClick={()=>{setKind(k);setEditing(null);}}>{k==="projects"?"Projects":k==="posts"?"Journal":"Lab"}</button>)}<a href="/">← View website</a></aside><main className="admin-main"><div className="admin-heading"><div><span className="section-kicker">MANAGE CONTENT</span><h1>{heading}</h1></div><button className="btn-primary" onClick={()=>{setEditing(null);setForm({title:"",slug:"",description:"",category:"",url:"",cover_image:"",published:true});}}><Plus size={16}/> New item</button></div>{notice&&<div className="notice">{notice}</div>}{error&&<p className="error-text">{error}</p>}<div className="admin-content-grid"><section className="admin-items">{items.map(item=><article className="admin-item" key={item.id}><div><span className={item.published?"publish-state published":"publish-state"}>{item.published?"Published":"Draft"}</span><h3>{item.title}</h3><p>{item.description}</p></div><div className="admin-item-actions"><button className="theme-toggle" onClick={()=>startEdit(item)} aria-label="Edit"><Pencil size={16}/></button><button className="theme-toggle danger" onClick={()=>void remove(item.id)} aria-label="Delete"><Trash2 size={16}/></button></div></article>)}{items.length===0&&<p className="empty-state">Belum ada konten. Tambahkan item pertama.</p>}</section><form className="editor-form" onSubmit={save}><span className="section-kicker">{editing?"EDIT ITEM":"NEW ITEM"}</span><h2>{editing?"Update content":"Create content"}</h2><label>Title<input value={form.title} onChange={e=>setForm({...form,title:e.target.value})} required/></label><label>Slug<input value={form.slug} onChange={e=>setForm({...form,slug:e.target.value})} placeholder="otomatis-dari-judul"/></label><label>Description<textarea rows={4} value={form.description} onChange={e=>setForm({...form,description:e.target.value})} required/></label><label>Category<input value={form.category} onChange={e=>setForm({...form,category:e.target.value})}/></label><label>Link / URL<input type="url" value={form.url} onChange={e=>setForm({...form,url:e.target.value})} placeholder="https://"/></label><label>Cover image URL<input type="url" value={form.cover_image} onChange={e=>setForm({...form,cover_image:e.target.value})} placeholder="https://"/></label><label className="check-label"><input type="checkbox" checked={form.published} onChange={e=>setForm({...form,published:e.target.checked})}/> Publish immediately</label><button className="btn-primary" disabled={busy} type="submit">{busy?"Saving…":"Save content"} <ArrowUpRight size={16}/></button>{editing&&<button className="plain-btn" type="button" onClick={()=>setEditing(null)}>Cancel edit</button>}</form></div></main></div></div>;
 }
 function slugify(s:string){return s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 export default App;
