@@ -1,12 +1,11 @@
 # ERDINUS — Personal Website
 
-Editorial × Swiss × minimalist technology personal website and lightweight CMS.
+Editorial personal website and lightweight CMS.
 
 ## Stack
 - React + TypeScript + Vite
 - Supabase Auth, Postgres, Row Level Security, Storage
 - Cloudflare Pages
-- Lucide icons
 
 ## Local development
 ```bash
@@ -16,7 +15,7 @@ npm run dev
 ```
 Fill `.env.local` with your Supabase Project URL and publishable/anon key. Never use a `service_role` key in the browser or commit secrets.
 
-Without Supabase environment variables, the public site shows the two default projects; Blog and Lab stay hidden until they have published entries. The admin route requires Supabase.
+Without Supabase environment variables, the public site shows the built-in default profile and projects; Blog and Lab stay hidden until they have published entries. The admin route requires Supabase.
 
 ## Supabase setup
 1. Create a **new Supabase project dedicated to ERDINUS**.
@@ -33,7 +32,7 @@ The SQL enables RLS. Public visitors can only read published content. Only user 
 
 ## Admin
 Open `/admin` and sign in with the user created in Supabase Auth.
-The CMS currently manages Projects, Journal entries, and Lab entries. Use the form to create, edit, publish/unpublish, and delete records.
+The CMS manages Tulisan (blog), Proyek, Lab, Riwayat & skill, and Profil. Items are saved as drafts until "Terbitkan" is checked.
 
 ## Cloudflare Pages
 - Framework preset: **Vite**
