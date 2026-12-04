@@ -28,7 +28,7 @@ function App() {
         </div>
       </header>
 
-      {menuOpen && <nav className="mobile-nav">{navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}<a href="mailto:hello@erdinus.web.id">Contact ↗</a></nav>}
+      {menuOpen && <nav className="mobile-nav">{navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={closeMenu}>{item}</a>)}<a href="https://github.com/erdthedev" target="_blank" rel="noreferrer">Contact ↗</a></nav>}
 
       <main id="home">
         <section className="hero section-shell">
@@ -96,11 +96,11 @@ function App() {
         </section>
 
         <section className="contact-section" id="contact">
-          <div className="section-shell contact-inner"><span className="section-label">07 / HAVE SOMETHING IN MIND?</span><h2>Let’s make<br /><em>something matter.</em></h2><a className="contact-email" href="mailto:hello@erdinus.web.id">hello@erdinus.web.id <ArrowUpRight size={22} /></a><div className="contact-bottom"><span>OPEN TO GOOD CONVERSATIONS & COLLABORATIONS</span><span>YOGYAKARTA · INDONESIA</span></div></div>
+          <div className="section-shell contact-inner"><span className="section-label">07 / HAVE SOMETHING IN MIND?</span><h2>Let’s make<br /><em>something matter.</em></h2><a className="contact-email" href="mailto:hello@erdinus.web.id">GitHub profile <ArrowUpRight size={22} /></a><div className="contact-bottom"><span>OPEN TO GOOD CONVERSATIONS & COLLABORATIONS</span><span>YOGYAKARTA · INDONESIA</span></div></div>
         </section>
       </main>
 
-      <footer className="footer section-shell"><a className="wordmark" href="#home">ERDINUS<span>®</span></a><span>AN INDEPENDENT DIGITAL SPACE.</span><div className="socials"><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a><a href="https://instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={17} /></a><a href="mailto:hello@erdinus.web.id" aria-label="Email"><Mail size={17} /></a></div><span>© 2026 ERDINUS</span></footer>
+      <footer className="footer section-shell"><a className="wordmark" href="#home">ERDINUS<span>®</span></a><span>AN INDEPENDENT DIGITAL SPACE.</span><div className="socials"><a href="https://github.com/erdthedev" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a><a href="https://www.linkedin.com/in/erdinus-6b4a312a4" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a><a href="mailto:hello@erdinus.web.id" aria-label="Email"><Mail size={17} /></a></div><span>© 2026 ERDINUS</span></footer>
     </div>
   )
 }
