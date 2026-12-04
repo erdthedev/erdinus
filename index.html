@@ -4,13 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f4ef" />
-    <meta name="description" content="Erdinus — A space to build, explore, and document." />
-    <meta property="og:title" content="Erdinus — Personal space" />
-    <meta property="og:description" content="A space to build, explore, and document." />
-    <title>Erdinus — Personal space</title>
+    <meta name="description" content="Erdinus — Website pribadi Erdinus: portfolio, pengalaman, dan proyek web." />
+    <meta property="og:title" content="Erdinus — Website pribadi" />
+    <meta property="og:description" content="Website pribadi Erdinus: portfolio, pengalaman, dan proyek web." />
+    <title>Erdinus — Informatika, Web &amp; Administrasi Keuangan</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://erdinus.web.id/" />
+    <script>
+      (function () {
+        var t; try { t = localStorage.getItem("erdinus-theme"); } catch (e) {}
+        document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

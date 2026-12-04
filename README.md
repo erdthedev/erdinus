@@ -16,7 +16,7 @@ npm run dev
 ```
 Fill `.env.local` with your Supabase Project URL and publishable/anon key. Never use a `service_role` key in the browser or commit secrets.
 
-Without Supabase environment variables, the public site uses local demo content. The admin route requires Supabase.
+Without Supabase environment variables, the public site shows the two default projects; Blog and Lab stay hidden until they have published entries. The admin route requires Supabase.
 
 ## Supabase setup
 1. Create a **new Supabase project dedicated to ERDINUS**.

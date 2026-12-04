@@ -15,20 +15,12 @@ export type ContentItem = {
   url?: string | null;
   cover_image?: string | null;
   published?: boolean;
+  content?: string | null;
+  published_at?: string | null;
   created_at?: string;
 };
 
 export const demoProjects: ContentItem[] = [
-  { id: "p1", title: "ERDIXO", slug: "erdixo", description: "A collection of practical digital tools for everyday creative work.", category: "Digital tools", url: "https://erdixo.pages.dev", published: true },
-  { id: "p2", title: "MONTRA", slug: "montra", description: "A personal finance tracker built to make everyday money decisions clearer.", category: "Finance", url: "https://montra.my.id", published: true },
-  { id: "p3", title: "LO SALES", slug: "lo-sales", description: "An internal sales-document workflow for Lingkar Organik.", category: "Business system", published: true },
-  { id: "p4", title: "LO FACILITY", slug: "lo-facility", description: "A lightweight facility and operations management system.", category: "Operations", url: "https://lo-facility.vercel.app", published: true }
-];
-export const demoPosts: ContentItem[] = [
-  { id: "a1", title: "Membangun sesuatu, satu langkah kecil", slug: "membangun-sesuatu", description: "Catatan tentang proses belajar, merancang, dan menyelesaikan sesuatu tanpa harus terburu-buru.", category: "Notes", published: true, created_at: "2026-11-20" },
-  { id: "a2", title: "Ruang untuk bereksperimen", slug: "ruang-eksperimen", description: "Mengapa tidak semua ide harus langsung menjadi produk.", category: "Reflection", published: true, created_at: "2026-10-12" }
-];
-export const demoLab: ContentItem[] = [
-  { id: "l1", title: "Small web utilities", slug: "small-web-utilities", description: "Eksperimen membangun alat kecil yang cepat, sederhana, dan berguna.", category: "Web", published: true },
-  { id: "l2", title: "Interface studies", slug: "interface-studies", description: "Eksplorasi layout editorial, tipografi, dan interaksi antarmuka.", category: "Design", published: true }
+  { id: "p1", title: "ERDIXO", slug: "erdixo", description: "Kumpulan alat digital praktis untuk pekerjaan kreatif sehari-hari.", category: "Digital tools", url: "https://erdixo.pages.dev", published: true },
+  { id: "p2", title: "MONTRA", slug: "montra", description: "Web pencatatan keuangan pribadi agar keputusan soal uang sehari-hari lebih jelas.", category: "Finance", url: "https://www.montra.my.id/", published: true }
 ];
