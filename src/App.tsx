@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Menu, Moon, Sun, X, LockKeyhole, LogOut, Plus, Pencil, Trash2 } from "lucide-react";
-import { ContentItem, ContentKind, demoLab, demoPosts, demoProjects, supabase, supabaseReady } from "./lib";
+import { demoLab, demoPosts, demoProjects, supabase, supabaseReady } from "./lib";
+import type { ContentItem, ContentKind } from "./lib";
 
 const nav = [{ label: "About", id: "about" }, { label: "Work", id: "work" }, { label: "Journal", id: "journal" }, { label: "Lab", id: "lab" }, { label: "Now", id: "now" }];
 
@@ -39,7 +40,7 @@ function App() {
     return () => { active = false; };
   }, []);
 
-  if (isAdminPath) return <Admin setDark={setDark} />;
+  if (isAdminPath) return <Admin dark={dark} setDark={setDark} />;
   return <div className="site-shell">
     <header className="topbar wrap">
       <a className="wordmark" href="#top" aria-label="Erdinus home">ERDINUS<span>®</span></a>
@@ -78,7 +79,7 @@ function App() {
         <div className="project-list">{projects.map((p,i)=><article className="project-row" key={p.id}><span className="project-number mono">{String(i+1).padStart(2,"0")}</span><div className="project-main"><h3>{p.title}</h3><p>{p.description}</p><span className="tag">{p.category || "Project"}</span></div><a className="project-arrow" href={p.url || "#contact"} target={p.url ? "_blank" : undefined} rel="noreferrer" aria-label={`Open ${p.title}`}><ArrowUpRight/></a></article>)}</div>
       </section>
 
-      <section id="journal" className="section journal-section"><div className="wrap"><SectionHead number="03" label="JOURNAL" title="Thoughts along the way."/><div className="journal-list">{posts.map((p,i)=><a className="journal-row" href={p.url || `#journal-${p.slug}`} key={p.id}><span className="mono journal-date">{p.created_at ? new Date(p.created_at).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}) : "NOTE"}</span><div><h3>{p.title}</h3><p>{p.description}</p></div><ArrowUpRight size={19}/></a>)}</div>{posts.length===0&&<p className="muted">Belum ada tulisan yang diterbitkan.</p>}</div></section>
+      <section id="journal" className="section journal-section"><div className="wrap"><SectionHead number="03" label="JOURNAL" title="Thoughts along the way."/><div className="journal-list">{posts.map((p)=><a className="journal-row" href={p.url || `#journal-${p.slug}`} key={p.id}><span className="mono journal-date">{p.created_at ? new Date(p.created_at).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"}) : "NOTE"}</span><div><h3>{p.title}</h3><p>{p.description}</p></div><ArrowUpRight size={19}/></a>)}</div>{posts.length===0&&<p className="muted">Belum ada tulisan yang diterbitkan.</p>}</div></section>
 
       <section id="lab" className="section wrap"><SectionHead number="04" label="THE LAB" title="A place for unfinished ideas."/><div className="lab-grid">{lab.map((item,i)=><article className="lab-card" key={item.id}><div className="lab-card-top"><span className="mono">EXPERIMENT / {String(i+1).padStart(2,"0")}</span><ArrowUpRight size={17}/></div><h3>{item.title}</h3><p>{item.description}</p><span className="tag">{item.category || "Exploration"}</span></article>)}</div></section>
 
@@ -95,7 +96,7 @@ function SectionHead({number,label,title}:{number:string;label:string;title:stri
   return <div className="section-head"><div className="section-meta mono"><span>{number}</span><span>{label}</span></div><h2>{title}</h2></div>;
 }
 
-function Admin({setDark}:{setDark:(v:boolean)=>void}) {
+function Admin({dark,setDark}:{dark:boolean;setDark:(v:boolean)=>void}) {
   const [session,setSession] = useState<any>(null);
   const [allowed,setAllowed] = useState(false);
   const [checking,setChecking] = useState(true);
